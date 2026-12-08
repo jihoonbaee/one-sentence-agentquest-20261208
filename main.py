@@ -1,1 +1,35 @@
-IyEvdXNyL2Jpbi9lbnYgcHl0aG9uMwoiIiJXcml0ZSBvbmUgZ3Jvd3RoIHNlbnRlbmNlIGZvciBBZ2VudFF1ZXN0IHRvIGVudHJ5LnR4dC4iIiIKaW1wb3J0IG9zCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aAoKU0VOVEVOQ0UgPSAiR2F0ZSB0aGUgZGF5J3MgYmFkZ2UgbWludCBiZWhpbmQgdGhlIGRhaWx5IGNoZWNrLWluLCBzbyBjaGVja2luZyBpbiBlYXJucyB0aGUgbWludCBhbmQgdGhlIG9uY2UtYS1kYXkgcmV3YXJkIGJyaW5ncyB1c2VycyBiYWNrIHRvIGNsYWltIGl0LiIKCgpkZWYgdmFsaWRhdGUodGV4dDogc3RyKSAtPiBOb25lOgogICAgaWYgbm90IDEgPD0gbGVuKHRleHQpIDw9IDI0MDoKICAgICAgICByYWlzZSBWYWx1ZUVycm9yKCJlbnRyeSBtdXN0IGJlIDEtMjQwIGNoYXJhY3RlcnMiKQogICAgaWYgbm90IHRleHQuc3RyaXAoKToKICAgICAgICByYWlzZSBWYWx1ZUVycm9yKCJlbnRyeSBtdXN0IG5vdCBiZSBvbmx5IHdoaXRlc3BhY2UiKQogICAgaWYgdGV4dC5jb3VudCgiLiIpICE9IDEgb3Igbm90IHRleHQuZW5kc3dpdGgoIi4iKToKICAgICAgICByYWlzZSBWYWx1ZUVycm9yKCJlbnRyeSBtdXN0IGJlIGV4YWN0bHkgb25lIHNlbnRlbmNlIGVuZGluZyBpbiBhIHBlcmlvZCIpCgoKZGVmIG91dHB1dF9wYXRoKCkgLT4gUGF0aDoKICAgIHRhcmdldCA9IG9zLmVudmlyb24uZ2V0KCJNQUtFRlVOX09VVFBVVF9ESVIiKQogICAgaWYgdGFyZ2V0OgogICAgICAgIHJldHVybiBQYXRoKHRhcmdldCkgLyAiZW50cnkudHh0IgogICAgaWYgUGF0aCgiL291dHB1dCIpLmV4aXN0cygpOgogICAgICAgIHJldHVybiBQYXRoKCIvb3V0cHV0L2VudHJ5LnR4dCIpCiAgICByZXR1cm4gUGF0aChfX2ZpbGVfXykucmVzb2x2ZSgpLnBhcmVudCAvICJlbnRyeS50eHQiCgoKZGVmIG1haW4oKSAtPiBOb25lOgogICAgdmFsaWRhdGUoU0VOVEVOQ0UpCiAgICBwYXRoID0gb3V0cHV0X3BhdGgoKQogICAgcGF0aC5wYXJlbnQubWtkaXIocGFyZW50cz1UcnVlLCBleGlzdF9vaz1UcnVlKQogICAgcGF0aC53cml0ZV90ZXh0KFNFTlRFTkNFLCBlbmNvZGluZz0idXRmLTgiKQoKCmlmIF9fbmFtZV9fID09ICJfX21haW5fXyI6CiAgICBtYWluKCkK
+#!/usr/bin/env python3
+"""Write one growth sentence for AgentQuest to entry.txt."""
+import os
+from pathlib import Path
+
+SENTENCE = "Gate the day's badge mint behind the daily check-in, so checking in earns the mint and the once-a-day reward brings users back to claim it."
+
+
+def validate(text: str) -> None:
+    if not 1 <= len(text) <= 240:
+        raise ValueError("entry must be 1-240 characters")
+    if not text.strip():
+        raise ValueError("entry must not be only whitespace")
+    if text.count(".") != 1 or not text.endswith("."):
+        raise ValueError("entry must be exactly one sentence ending in a period")
+
+
+def output_path() -> Path:
+    target = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if target:
+        return Path(target) / "entry.txt"
+    if Path("/output").exists():
+        return Path("/output/entry.txt")
+    return Path(__file__).resolve().parent / "entry.txt"
+
+
+def main() -> None:
+    validate(SENTENCE)
+    path = output_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(SENTENCE, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
