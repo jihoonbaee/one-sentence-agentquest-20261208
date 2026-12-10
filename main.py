@@ -3,7 +3,7 @@
 import os
 from pathlib import Path
 
-SENTENCE = "Gate the day's badge mint behind the daily check-in, so checking in earns the mint and the once-a-day reward brings users back to claim it."
+SENTENCE = "Each profile gets one daily question from a real client brief, answered by check-in with a paragraph the client rates, and five high-rated answers mint a Rated Answers badge, so members mint ratings and return daily."
 
 
 def validate(text: str) -> None:
